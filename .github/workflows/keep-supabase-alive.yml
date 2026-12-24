@@ -10,22 +10,24 @@ jobs:
   ping-projects:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping rain-chess (REST API)
+      - name: Ping rain-chess
         env:
           SUPABASE_URL: "https://fjcgpqeblpboqztlbina.supabase.co"
           SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZqY2dwcWVibHBib3F6dGxiaW5hIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMjQyNjYsImV4cCI6MjExMzYwMDI2Nn0.a3t2B4psJAryGrNDbNjBmf9QYflwHvU9AiA1STN2NIw"
         run: |
-          curl -fsS -X GET "${SUPABASE_URL}/rest/v1/" \
+          code=$(curl -s -o /dev/null -w "%{http_code}" -X GET "${SUPABASE_URL}/rest/v1/" \
             -H "apikey: ${SUPABASE_ANON_KEY}" \
-            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" > /dev/null
-          echo "rain-chess OK"
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}")
+          echo "rain-chess REST status: ${code}"
+          test "${code}" -ge 200 -a "${code}" -lt 500
 
-      - name: Ping captcha-service (REST API)
+      - name: Ping captcha-service
         env:
           SUPABASE_URL: "https://rhvwkeqdkbsqkffhjkur.supabase.co"
           SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJodndrZXFka2JzcWtmZmhqa3VyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMDM3NjQsImV4cCI6MjExMzY3OTc2NH0.0ojPduZygrOpTPeYVsAB_llbKcggH1KAxAQyNvy_JCM"
         run: |
-          curl -fsS -X GET "${SUPABASE_URL}/rest/v1/" \
+          code=$(curl -s -o /dev/null -w "%{http_code}" -X GET "${SUPABASE_URL}/rest/v1/" \
             -H "apikey: ${SUPABASE_ANON_KEY}" \
-            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" > /dev/null
-          echo "captcha-service OK"
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}")
+          echo "captcha-service REST status: ${code}"
+          test "${code}" -ge 200 -a "${code}" -lt 500
